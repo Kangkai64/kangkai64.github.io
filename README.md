@@ -276,6 +276,22 @@ npm run preview   # Preview the production build locally
 npm run lint       # Run ESLint
 ```
 
+### GitHub Pages deployment
+
+For GitHub Pages project-site deployments, set `VITE_BASE_URL` to your repository path (for example `/your-repo-name/`) before building/deploying.
+
+PowerShell:
+
+```powershell
+$env:VITE_BASE_URL = "/your-repo-name/"
+npm run deploy
+```
+
+The build is configured to:
+
+- Use `VITE_BASE_URL` for Vite asset URLs and router basename.
+- Generate `dist/404.html` from `dist/index.html` so client-side routes can recover on GitHub Pages refresh/direct access.
+
 ---
 
 ## Property Value Estimator (ML Service)
