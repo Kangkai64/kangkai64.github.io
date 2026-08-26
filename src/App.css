@@ -1,0 +1,34 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  zoom: var(--app-font-scale, 1);
+}
+
+@supports not (zoom: 1) {
+  .app {
+    transform: scale(var(--app-font-scale, 1));
+    transform-origin: top left;
+    width: calc(100% / var(--app-font-scale, 1));
+    min-height: calc(100vh / var(--app-font-scale, 1));
+  }
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Loading spinner animation for shared reports */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
